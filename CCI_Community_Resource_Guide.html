@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCI Health Services — Community Resource Guide</title>
+<style>
+/* ============================================================
+   CCI HEALTH SERVICES — 2021 REBRAND COLOR SYSTEM
+   ============================================================ */
+:root {
+  /* CCI Primary Palette */
+  --cci-navy: #002069;
+  --cci-navy-dark: #1F264E;
+  --cci-teal: #00BBB3;
+  --cci-teal-light: #E0F8F7;
+  --cci-blue: #0097CE;
+  --cci-blue-mid: #2A51A3;
+  --cci-purple: #8347AD;
+  --cci-purple-deep: #533379;
+
+  /* Functional Colors */
+  --moco-blue: #2A51A3;
+  --moco-blue-light: #EEF2FA;
+  --pgc-purple: #8347AD;
+  --pgc-purple-light: #F4EEFA;
+  --both-teal: #00BBB3;
+  --both-teal-light: #E0F8F7;
+  --state-gray: #5A6478;
+  --state-gray-light: #F3F5F8;
+  --crisis-red: #C53030;
+  --crisis-red-light: #FFF5F5;
+
+  /* Neutrals */
+  --bg: #F5F7FA;
+  --card-bg: #FFFFFF;
+  --text: #1A202C;
+  --text-secondary: #4A5568;
+  --border: #E2E8F0;
+  --shadow: 0 1px 3px rgba(0,32,105,0.06), 0 1px 2px rgba(0,32,105,0.04);
+  --shadow-md: 0 4px 8px rgba(0,32,105,0.08), 0 2px 4px rgba(0,32,105,0.04);
+  --shadow-lg: 0 10px 25px rgba(0,32,105,0.1);
+  --radius: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* ============================================================
+   HEADER — CCI Navy with cloud motif
+   ============================================================ */
+.header {
+  background: var(--cci-navy);
+  color: #fff;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,32,105,0.3);
+  overflow: hidden;
+}
+.header-bg {
+  position: relative;
+  padding: 22px 28px 20px;
+}
+/* Cloud motif — subtle brand element */
+.header-bg::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(0,187,179,0.08);
+  pointer-events: none;
+}
+.header-bg::before {
+  content: '';
+  position: absolute;
+  right: 40px;
+  top: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(0,151,206,0.06);
+  pointer-events: none;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+/* CCI Logo Mark — CSS recreation of the cloud/heart icon */
+
+.header-title {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+.header-title .thin {
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+  text-transform: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  display: block;
+  margin-top: 1px;
+}
+.header-sub {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+/* SEARCH & FILTERS */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-family: Arial, sans-serif;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  outline: none;
+  transition: background 0.2s;
+}
+.search-box input::placeholder { color: rgba(255,255,255,0.5); }
+.search-box input:focus { background: rgba(255,255,255,0.22); }
+.search-box .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+}
+
+.filter-btn {
+  padding: 7px 15px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  background: transparent;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.filter-btn:hover { background: rgba(255,255,255,0.1); }
+.filter-btn.active {
+  background: var(--cci-teal);
+  color: var(--cci-navy);
+  border-color: var(--cci-teal);
+}
+.filter-btn.county-moco.active { background: var(--moco-blue); color: #fff; border-color: var(--moco-blue); }
+.filter-btn.county-pgc.active { background: var(--pgc-purple); color: #fff; border-color: var(--pgc-purple); }
+.filter-btn.county-both.active { background: var(--both-teal); color: var(--cci-navy); border-color: var(--both-teal); }
+.filter-btn.county-state.active { background: var(--state-gray); color: #fff; border-color: var(--state-gray); }
+
+/* Teal accent line under header */
+.header-accent {
+  height: 3px;
+  background: linear-gradient(90deg, var(--cci-teal), var(--cci-blue), var(--cci-purple));
+}
+
+/* ============================================================
+   STATS BAR
+   ============================================================ */
+.stats-bar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 28px;
+}
+.stats-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stats-left {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.stats-left strong { color: var(--cci-navy); }
+.stats-right {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.category-chip {
+  padding: 3px 11px;
+  border-radius: 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.category-chip:hover { border-color: var(--cci-navy); color: var(--cci-navy); }
+.category-chip.active { background: var(--cci-navy); color: #fff; border-color: var(--cci-navy); }
+
+/* ============================================================
+   CRISIS BANNER
+   ============================================================ */
+.crisis-card {
+  background: var(--crisis-red-light);
+  border: 1.5px solid #FEB2B2;
+  border-left: 4px solid var(--crisis-red);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.crisis-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+.crisis-card h3 {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--crisis-red);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.crisis-card p { font-size: 0.78rem; color: #742A2A; line-height: 1.55; }
+.crisis-card a { color: var(--crisis-red); font-weight: 700; text-decoration: none; }
+.crisis-card a:hover { text-decoration: underline; }
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 28px 60px;
+}
+
+/* TABS */
+.tab-nav {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+  background: #E8ECF2;
+  border-radius: 8px;
+  padding: 3px;
+  overflow-x: auto;
+}
+.tab-btn {
+  padding: 9px 20px;
+  border: none;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.tab-btn:hover { color: var(--cci-navy); }
+.tab-btn.active {
+  background: var(--card-bg);
+  color: var(--cci-navy);
+  box-shadow: var(--shadow);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* SECTION HEADERS */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cci-teal);
+}
+.section-header:first-child { margin-top: 0; }
+.section-header .section-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--cci-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.section-header .count {
+  font-size: 0.7rem;
+  background: var(--cci-teal-light);
+  color: var(--cci-navy);
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+/* ============================================================
+   RESOURCE CARDS
+   ============================================================ */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+.resource-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--cci-teal);
+  padding: 14px 16px;
+  transition: all 0.2s;
+}
+.resource-card:hover {
+  box-shadow: var(--shadow-md);
+  border-top-color: var(--cci-blue);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.card-org {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--cci-navy);
+  line-height: 1.3;
+}
+.card-program {
+  font-size: 0.78rem;
+  color: var(--cci-blue);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.county-badge {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.county-badge.moco { background: var(--moco-blue-light); color: var(--moco-blue); }
+.county-badge.pgc { background: var(--pgc-purple-light); color: var(--pgc-purple); }
+.county-badge.both { background: var(--both-teal-light); color: #008F89; }
+.county-badge.statewide { background: var(--state-gray-light); color: var(--state-gray); }
+
+.card-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-desc.expanded { -webkit-line-clamp: unset; }
+.card-toggle {
+  font-size: 0.72rem;
+  color: var(--cci-blue);
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 4px;
+  display: inline-block;
+}
+.card-toggle:hover { text-decoration: underline; }
+
+/* EXTERNAL RESOURCE CARDS */
+.ext-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cci-teal);
+  padding: 14px 16px;
+  transition: all 0.2s;
+}
+.ext-card:hover { box-shadow: var(--shadow-md); }
+.ext-card h4 {
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--cci-navy);
+  margin-bottom: 2px;
+}
+.ext-card .ext-type {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.ext-card p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.ext-card .ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--cci-blue);
+  text-decoration: none;
+  font-weight: 700;
+}
+.ext-card .ext-link:hover { text-decoration: underline; color: var(--cci-navy); }
+.ext-card .ext-phone {
+  font-weight: 700;
+  color: var(--cci-navy);
+  font-size: 0.85rem;
+}
+
+/* QUICK REF TABLE */
+.quick-ref {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.quick-ref table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.quick-ref th {
+  background: var(--cci-navy);
+  color: #fff;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-weight: 900;
+  padding: 10px 14px;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.quick-ref td {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+.quick-ref tr:hover td { background: var(--cci-teal-light); }
+.quick-ref td:first-child { font-weight: 700; color: var(--cci-navy); }
+
+/* NO RESULTS */
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+.no-results .emoji { font-size: 2rem; margin-bottom: 8px; }
+
+/* ============================================================
+   FOOTER — CCI branded
+   ============================================================ */
+.footer {
+  background: var(--cci-navy);
+  color: rgba(255,255,255,0.7);
+  padding: 20px 28px;
+  font-size: 0.75rem;
+  text-align: center;
+  line-height: 1.7;
+}
+.footer a { color: var(--cci-teal); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.footer-brand {
+  color: #fff;
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.footer-teal-line {
+  width: 180px;
+  height: 2px;
+  background: var(--cci-teal);
+  margin: 10px auto;
+}
+.footer-links { margin-top: 6px; }
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--cci-navy);
+  color: var(--cci-teal);
+  border: 2px solid var(--cci-teal);
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  font-size: 1.1rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.back-to-top.visible { display: flex; }
+
+/* PRINT */
+@media print {
+  .header { position: static; }
+  .controls, .stats-bar, .back-to-top { display: none; }
+  .resource-card { break-inside: avoid; border: 1px solid #ccc; }
+  .card-desc { -webkit-line-clamp: unset !important; }
+  .footer { background: #fff; color: #333; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header-brand { flex-wrap: wrap; }
+  .header-title { font-size: 1.1rem; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .controls { flex-direction: column; }
+  .search-box { min-width: 100%; }
+  .stats-right { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-bg">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-title">
+          CCI Health Services
+          <span class="thin">COMMUNITY RESOURCE GUIDE</span>
+        </div>
+      </div>
+      <div class="header-sub">Patient Navigation &amp; Referral Tool &nbsp;•&nbsp; Montgomery County &amp; Prince George's County &nbsp;•&nbsp; Updated February 2026</div>
+      <div class="controls">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search by organization, program, service, or keyword...">
+        </div>
+        <div>
+          <button class="filter-btn active" data-county="all">All Areas</button>
+          <button class="filter-btn county-moco" data-county="montgomery">Montgomery Co.</button>
+          <button class="filter-btn county-pgc" data-county="pg">Prince George's Co.</button>
+          <button class="filter-btn county-both" data-county="both">Both Counties</button>
+          <button class="filter-btn county-state" data-county="statewide">Statewide / Virtual</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header-accent"></div>
+</div>
+
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- CRISIS BANNER -->
+  <div class="crisis-card">
+    <div class="crisis-icon">🚨</div>
+    <div>
+      <h3>Crisis &amp; Emergency Quick Reference</h3>
+      <p>
+        <strong>988 Suicide &amp; Crisis Lifeline:</strong> Call or text <a href="tel:988">988</a> (24/7) &nbsp;•&nbsp;
+        <strong>211 Maryland:</strong> Dial <a href="tel:211">2-1-1</a> for referrals (24/7, 150+ languages) &nbsp;•&nbsp;
+        <strong>MC Crisis Center:</strong> <a href="tel:2407774000">240-777-4000</a> &nbsp;•&nbsp;
+        <strong>PG Homeless Hotline:</strong> <a href="tel:18887310999">1-888-731-0999</a> &nbsp;•&nbsp;
+        <strong>DV Hotline:</strong> <a href="tel:18007997233">1-800-799-7233</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-nav">
+    
+    <button class="tab-btn active" data-tab="community">Community Resources</button>
+    <button class="tab-btn" data-tab="quickref">Quick Reference</button>
+  </div>
+
+  <!-- TAB: COMMUNITY -->
+  <div class="tab-content active" id="tab-community">
+
+    <div class="section-header" style="margin-top:0;">
+      <div class="section-icon" style="background:#FFF8E8;color:#D4A843;">📞</div>
+      <h2>Referral Systems &amp; Hotlines</h2>
+    </div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--cci-teal);">ESSENTIAL — START HERE</div><h4>211 Maryland</h4><p>State's most comprehensive health &amp; human services referral system. 7,500+ resources by ZIP. Available 24/7/365 in 150+ languages.</p><div class="ext-phone">Dial 2-1-1</div><a class="ext-link" href="https://211md.org" target="_blank">211md.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>MC311</h4><p>County services hub. Food, social services, energy assistance, housing. All county departments including DHHS.</p><div class="ext-phone">Dial 3-1-1 or 240-777-0311</div><a class="ext-link" href="https://www.montgomerycountymd.gov" target="_blank">montgomerycountymd.gov →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>PGC311</h4><p>County non-emergency services. Housing, food, energy, emergency shelter referrals. Mon–Fri 7am–7pm; online 24/7.</p><div class="ext-phone">Dial 3-1-1 or 301-883-4748</div><a class="ext-link" href="https://PGC311.com" target="_blank">PGC311.com →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>infoMONTGOMERY</h4><p>Searchable directory of thousands of programs in Montgomery County — health, human services, education, employment.</p><a class="ext-link" href="https://infomontgomery.org" target="_blank">infomontgomery.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--state-gray);">STATEWIDE</div><h4>Findhelp (Social Care Network)</h4><p>National social care platform. Search by ZIP for food, housing, health, legal, employment. Enables closed-loop referral tracking.</p><a class="ext-link" href="https://www.findhelp.org" target="_blank">findhelp.org →</a></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#FFF8E8;color:#D97706;">🥘</div><h2>Food &amp; Nutrition Assistance</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>MoCo Food Council — SNAP Outreach</h4><p>Bilingual Food Resource Specialists for SNAP, SUN Bucks, MC Groceries, FARMS, WIC, and farmers market programs. 100+ food pantry sites.</p><div class="ext-phone">301-818-3614 | SNAP@mocofoodcouncil.org</div><a class="ext-link" href="https://mocofoodcouncil.org/snapoutreach/" target="_blank">mocofoodcouncil.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>MoCo Food Assistance Resource Map</h4><p>Interactive map of 100+ food pantries by ZIP. Includes dietary accommodations, languages, appointment info.</p><a class="ext-link" href="https://mocofoodcouncil.org/map/" target="_blank">Food Map →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>CCI Health Services — WIC Program</h4><p>WIC at clinics across Montgomery and Prince George's Counties. Supplemental foods, nutrition education, breastfeeding support, and health referrals for pregnant/postpartum women, infants, and children under 5.</p><div class="ext-phone">301-762-9426 | wic-info@cciweb.org</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>PG County Food Equity Council</h4><p>Updated food pantry list across PG County. Healthy, affordable, culturally appropriate food from Bowie to Capitol Heights.</p><div class="ext-phone">301-909-6343</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--state-gray);">STATEWIDE</div><h4>Maryland Food Bank — Find Food</h4><p>Searchable food pantry database by ZIP. SNAP help: 1-888-808-7327.</p><a class="ext-link" href="https://mdfoodbank.org/find-food/" target="_blank">mdfoodbank.org/find-food →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--state-gray);">STATEWIDE</div><h4>Maryland SNAP / Food Supplement Program</h4><p>Apply online for SNAP, TCA, medical assistance, energy assistance. State call center: 1-800-332-6347. Hunger Solutions: 1-866-821-5522.</p><a class="ext-link" href="https://mydhrbenefits.dhr.state.md.us/" target="_blank">Apply at myDHR →</a></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#F0FFF0;color:#059669;">🥗</div><h2>Nutrition Education</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>UMD Extension — EFNEP (Expanded Food &amp; Nutrition Education)</h4><p>Free 5–6 week nutrition education series for food-insecure and limited-resource families and youth. Hands-on cooking demos, healthy snack choices, food budgeting, food safety, and meal planning.</p><a class="ext-link" href="https://extension.umd.edu/locations/montgomery-county/expanded-food-and-nutrition-education-program-efnep" target="_blank">UMD EFNEP →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Montgomery County Food Bank — Nutrition Classes</h4><p>Free nutrition classes for low-income MoCo residents. Teaches healthy food choices, stretching SNAP benefits, cooking healthy meals on a budget, and leading healthier lifestyles.</p><a class="ext-link" href="https://mcfoodbank.org/nutrition-services/nutrition-education/" target="_blank">mcfoodbank.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>CCI Health Services — WIC Nutrition Education</h4><p>Nutrition education is a core component of CCI's WIC program across Montgomery and Prince George's Counties. Covers healthy eating during pregnancy, breastfeeding support, infant nutrition, and child feeding practices.</p><div class="ext-phone">301-762-9426 | wic-info@cciweb.org</div></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#FFF0F0;color:#DC2626;">💉</div><h2>Diabetes &amp; Chronic Disease Self-Management</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>MoCo DHHS — Diabetes Self-Management Program (DSMP)</h4><p>Free 6-week virtual Stanford University-developed workshops through partnership with Maryland Living Well Center of Excellence. Covers managing diabetes physically and emotionally, lowering A1C, healthy eating, exercise, coping skills. Offered periodically throughout the year.</p><div class="ext-phone">Register via MC311: 240-777-0311</div><a class="ext-link" href="https://www.montgomerycountymd.gov/healthymontgomery/programs/type-2-diabetes/manage.html" target="_blank">Healthy Montgomery →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>African American Health Program (AAHP) — Diabetes &amp; Chronic Disease Classes</h4><p>Free diabetes education, prevention classes, cooking demonstrations, blood pressure screenings, and one-on-one Certified Diabetes Educator counseling. Accredited 4-class series. Also offers Diabetes Prevention Program (DPP) and chronic disease management with nutritionist-led wellness classes. Open to all MoCo residents.</p><div class="ext-phone">240-777-1833 | info@aahpmoco.com</div><a class="ext-link" href="https://www.aahpmontgomerycounty.org" target="_blank">aahpmontgomerycounty.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>PreventionLink — PGC Health Dept Diabetes Programs</h4><p>CDC-recognized Prevent T2 lifestyle change program (in-person and telehealth). Diabetes Self-Management Education &amp; Support (DSMES) with trained lifestyle coaches. Covered by most insurance including Medicare/Medicaid; sliding scale for uninsured.</p><div class="ext-phone">301-856-9645 | wellnessinfo@co.pg.md.us</div><a class="ext-link" href="https://www.princegeorgescountymd.gov/departments-offices/health/health-and-wellness/preventionlink" target="_blank">PreventionLink →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>Dine, Learn &amp; Move</h4><p>Free 11-month nutrition and fitness program via M-NCPPC Parks &amp; Rec, PGC Health Dept, Suburban Hospital, and UM Capital Region Health. Promotes healthy eating, active living, and chronic disease reduction.</p><div class="ext-phone">301-883-7879</div><a class="ext-link" href="https://www.princegeorgescountymd.gov/2102/Classes" target="_blank">PGC Classes →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">SOUTHERN MD / PG COUNTY</div><h4>TLC-MD (Totally Linking Care in Maryland)</h4><p>Nonprofit coalition of 6 hospitals connecting residents to diabetes prevention, self-management, hypertension management, and behavioral health programs across Southern Maryland including Prince George's County. Provides community health workers and mobile services.</p><a class="ext-link" href="https://tlc-md.org/diabetes-prevention-management/" target="_blank">tlc-md.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--state-gray);">STATEWIDE</div><h4>Maryland Living Well Center of Excellence</h4><p>Free evidence-based self-management workshops: Chronic Disease (CDSMP), Diabetes (DSMP), Chronic Pain, Cancer Survivorship, and caregiver support. 6-week virtual sessions led by trained peer leaders. Stanford University-developed curriculum delivered through MoCo DHHS and other local partners.</p><a class="ext-link" href="https://mdlivingwell.org/hub/" target="_blank">mdlivingwell.org →</a></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#EEF2FA;color:var(--moco-blue);">🏠</div><h2>Housing, Utilities &amp; Financial Assistance</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>MoCo Emergency Eviction / Rental Assistance</h4><p>Emergency financial assistance for families facing eviction or homelessness. Utility assistance, welfare avoidance grants.</p><div class="ext-phone">240-777-3075</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Housing Opportunities Commission (HOC)</h4><p>Housing choice vouchers and veteran supportive housing.</p><div class="ext-phone">240-627-9400 | help@hocmc.org</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Local HELP Agencies (by ZIP)</h4><p><strong>WUMCO</strong> (20837-20842), <strong>Damascus HELP</strong> (20871-20882), <strong>Rockville HELP</strong>, <strong>Olney HELP</strong>, <strong>MUM</strong> (Kensington/Silver Spring/Wheaton/Aspen Hill).</p></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>PGC Housing &amp; Homeless Assistance</h4><p>Emergency shelter and referrals for residents facing eviction or homelessness.</p><div class="ext-phone">Homeless Hotline: 1-888-731-0999 (24/7)</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>Laurel Advocacy &amp; Referral Services (LARS)</h4><p>Rental assistance, security deposits, utility shut-off help, food.</p></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>Office of Home Energy Programs (OHEP)</h4><p>MEAP/LIHEAP utility bill assistance for low-income households. Apply through county DSS. Fuel Fund of Maryland for BGE customers.</p><a class="ext-link" href="https://mydhrbenefits.dhr.state.md.us/" target="_blank">Apply at myDHR →</a></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#F4EEFA;color:var(--pgc-purple);">⚖️</div><h2>Immigration &amp; Legal Aid</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>CASA (We Are CASA)</h4><p>#1 nonprofit immigration legal provider in Maryland. Legal hotline, Know Your Rights, DACA, citizenship, ESOL, employment services.</p><div class="ext-phone">Legal: 1-866-765-2272 | ICE Report: 1-888-214-6016</div><a class="ext-link" href="https://wearecasa.org/legal-services-md/" target="_blank">wearecasa.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Gilchrist Immigrant Resource Center</h4><p>Gateway for MoCo immigrants. Referrals, English/citizenship classes, workforce development. Know Your Rights in 7+ languages.</p><a class="ext-link" href="https://www.montgomerycountymd.gov/gilchrist/" target="_blank">Gilchrist Center →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Catholic Charities — Immigration Legal</h4><p>Legal immigration services in Silver Spring. Free "Know Your Rights" presentations.</p><div class="ext-phone">240-858-0958</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>Maryland Legal Aid</h4><p>Free civil legal services: consumer, elder, employment, family, housing, government benefits, healthcare, immigration.</p><div class="ext-phone">Toll-free: 888-215-5316 | PG: 301-560-2100</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>House of Ruth Maryland — DV Legal Clinic</h4><p>Free legal help for DV victims: protective orders, divorce, custody. Offices in Silver Spring, Hyattsville, Upper Marlboro.</p></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--state-gray);">STATEWIDE</div><h4>MD Attorney General — Immigrant Resources</h4><p>Compiled resources for legal aid, workplace rights, education, refugee support.</p><a class="ext-link" href="https://oag.maryland.gov/FederalActionsResponse/Pages/resources-for-the-maryland-immigrant-community.aspx" target="_blank">AG Resources →</a></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#E0F8F7;color:#008F89;">🏥</div><h2>Health Insurance &amp; Benefits</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--state-gray);">STATEWIDE</div><h4>Maryland Health Connection</h4><p>Official state health insurance marketplace. Medicaid, MCHP (children 0–19), private plans. Online 24/7.</p><div class="ext-phone">1-855-642-8572</div><a class="ext-link" href="https://www.marylandhealthconnection.gov" target="_blank">marylandhealthconnection.gov →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>PGC Health Connect</h4><p>Health coverage enrollment for PG residents 18–64. In-person at DSS in Landover, Temple Hills, Hyattsville, and CASA.</p><div class="ext-phone">301-927-4500</div><a class="ext-link" href="https://www.pgchealthconnect.org" target="_blank">pgchealthconnect.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Montgomery Cares</h4><p>Primary care, dental, behavioral health for low-income, uninsured MoCo adults.</p><div class="ext-phone">240-777-0311</div></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--state-gray);">STATEWIDE</div><h4>myDHR Benefits Portal</h4><p>Apply for SNAP, TCA, Medical Assistance, Energy Assistance, Child Care Subsidy.</p><a class="ext-link" href="https://mydhrbenefits.dhr.state.md.us/" target="_blank">mydhrbenefits.dhr.state.md.us →</a></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#FFF0F5;color:#EC4899;">👶</div><h2>Basic Needs &amp; Family Support</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>Greater DC Diaper Bank</h4><p>Largest diaper bank in the DC region. Provides free diapers, wipes, formula, baby food, period products, and adult incontinence supplies through 87 community partners across DC, MD, and VA. Baby Pantry and Nursery Project (car seats, strollers, cribs for newborns). Serves 40,000+ babies and 32,000+ families annually.</p><a class="ext-link" href="https://greaterdcdiaperbank.org/get-help/" target="_blank">greaterdcdiaperbank.org/get-help →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--both-teal);">BOTH COUNTIES</div><h4>Catholic Charities</h4><p>Comprehensive social services including immigration legal services, housing counseling, food pantries, emergency assistance, senior services, behavioral health, refugee resettlement, and family support programs across Montgomery and Prince George's Counties.</p><div class="ext-phone">Immigration Legal: 240-858-0958<br>General: 301-942-1790</div><a class="ext-link" href="https://www.catholiccharitiesdc.org" target="_blank">catholiccharitiesdc.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Catholic Charities — MoCo Family Center</h4><p>Family stabilization, case management, emergency assistance, parenting support, and youth programs in Montgomery County.</p></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#E8F5E9;color:#2E7D32;">🏛️</div><h2>City &amp; Municipal Programs</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">CITY OF GREENBELT</div><h4>Greenbelt CARES</h4><p>Free community social services since 1974. Family counseling (English &amp; Spanish), anger management groups, parenting classes, GED prep, tutoring, youth workforce development, crisis intervention, and resource referrals. Serves Greenbelt and surrounding PG County communities.</p><div class="ext-phone">301-345-6660</div><a class="ext-link" href="https://www.greenbeltmd.gov/239/Greenbelt-CARES" target="_blank">greenbeltmd.gov/CARES →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">CITY OF GREENBELT</div><h4>GAIL Program (Greenbelt Assistance in Living)</h4><p>Case management, counseling, and support for seniors, adults with disabilities, and their caregivers. Community outreach coordinator for bilingual programs (English/Spanish). Medicare workshops, nutrition programs, and referral services.</p><div class="ext-phone">301-345-6660</div><a class="ext-link" href="https://www.greenbeltmd.gov/251/Senior-Services-Programs" target="_blank">Senior Services →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">CITY OF GREENBELT</div><h4>Greenbelt Free Produce Distribution</h4><p>Every 3rd Thursday of the month at Greenbelt Community Center, 15 Crescent Road, 1–3 PM. Additional food: St. Hugh's Food Pantry (301-474-4322) and Trinity Assembly of God (3rd Saturday each month).</p></div>
+    </div>
+
+    <div class="section-header"><div class="section-icon" style="background:#FFF8E8;color:#D97706;">💼</div><h2>Employment &amp; Education</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>WorkSource Montgomery</h4><p>Montgomery County's primary workforce development organization. American Job Center in Wheaton offers career exploration, training referrals, resume help, job fairs, SkillUp Montgomery, and the Mobilize Montgomery Federal Workforce Career Center for displaced federal workers.</p><div class="ext-phone">301-929-4350 | 11510 Georgia Ave, Wheaton</div><a class="ext-link" href="https://worksourcemontgomery.com" target="_blank">worksourcemontgomery.com →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>Employ Prince George's</h4><p>Workforce development, job training, career pathways, job placement.</p><div class="ext-phone">301-618-8445 | WSD@co.pg.md.us</div><a class="ext-link" href="https://www.EmployPG.org" target="_blank">EmployPG.org →</a></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--pgc-purple);">PRINCE GEORGE'S COUNTY</div><h4>PGCC ESL Career Pathways</h4><p>Free adult education ESL with workforce certificates and job readiness for English learners.</p></div>
+      <div class="ext-card"><div class="ext-type" style="color:var(--moco-blue);">MONTGOMERY COUNTY</div><h4>Latino Health Initiative</h4><p>Advocacy, outreach, health education, system navigation, bilingual health info for Latinos.</p><div class="ext-phone">240-777-3221</div></div>
+    </div>
+  </div>
+
+  <!-- TAB: QUICK REFERENCE -->
+  <div class="tab-content" id="tab-quickref">
+    <div class="section-header" style="margin-top:0;"><div class="section-icon" style="background:var(--cci-teal-light);color:var(--cci-navy);">📋</div><h2>Key Phone Numbers &amp; Websites</h2></div>
+    <div class="quick-ref">
+      <table>
+        <thead><tr><th>Need</th><th>Resource</th><th>Phone</th><th>County</th></tr></thead>
+        <tbody>
+          <tr><td>Any Need</td><td>211 Maryland</td><td>Dial 2-1-1 (24/7)</td><td>Statewide</td></tr>
+          <tr><td>Crisis / Mental Health</td><td>988 Suicide & Crisis Lifeline</td><td>Call/Text 988</td><td>National</td></tr>
+          <tr><td>Crisis / Mental Health</td><td>MC Crisis Center</td><td>240-777-4000 (24/7)</td><td>MoCo</td></tr>
+          <tr><td>Domestic Violence</td><td>National DV Hotline</td><td>1-800-799-7233</td><td>National</td></tr>
+          <tr><td>Food / SNAP</td><td>MoCo Food Council SNAP</td><td>301-818-3614</td><td>MoCo</td></tr>
+          <tr><td>Food / SNAP</td><td>MD Hunger Solutions</td><td>1-866-821-5522</td><td>Statewide</td></tr>
+          <tr><td>Food / Pantries</td><td>PG County Food Info</td><td>301-909-6343</td><td>PG</td></tr>
+          <tr><td>Food / WIC</td><td>CCI Health WIC</td><td>301-762-9426</td><td>MoCo</td></tr>
+          <tr><td>Health Insurance</td><td>MD Health Connection</td><td>1-855-642-8572</td><td>Statewide</td></tr>
+          <tr><td>Health Insurance</td><td>PGC Health Connect</td><td>301-927-4500</td><td>PG</td></tr>
+          <tr><td>Health Insurance</td><td>Montgomery Cares</td><td>240-777-0311</td><td>MoCo</td></tr>
+          <tr><td>Housing / Homelessness</td><td>MoCo Emergency Assistance</td><td>240-777-3075</td><td>MoCo</td></tr>
+          <tr><td>Housing / Homelessness</td><td>PG Homeless Hotline</td><td>1-888-731-0999</td><td>PG</td></tr>
+          <tr><td>Immigration / Legal</td><td>CASA Legal Hotline</td><td>1-866-765-2272</td><td>Both</td></tr>
+          <tr><td>Immigration / Legal</td><td>CASA ICE Reporting</td><td>1-888-214-6016</td><td>Both</td></tr>
+          <tr><td>Immigration / Legal</td><td>MD Legal Aid</td><td>888-215-5316</td><td>Statewide</td></tr>
+          <tr><td>Social Services / Immigration</td><td>Catholic Charities</td><td>301-942-1790</td><td>Both</td></tr>
+          <tr><td>Benefits (SNAP, TCA)</td><td>myDHR Portal</td><td>1-800-332-6347</td><td>Statewide</td></tr>
+          <tr><td>Energy / Utilities</td><td>OHEP (via DSS)</td><td>Apply at myDHR</td><td>Statewide</td></tr>
+          <tr><td>County Services</td><td>MC311</td><td>3-1-1 or 240-777-0311</td><td>MoCo</td></tr>
+          <tr><td>County Services</td><td>PGC311</td><td>3-1-1 or 301-883-4748</td><td>PG</td></tr>
+          <tr><td>Diapers / Baby Needs</td><td>Greater DC Diaper Bank</td><td>greaterdcdiaperbank.org/get-help</td><td>Both</td></tr>
+          <tr><td>Employment</td><td>WorkSource Montgomery</td><td>301-929-4350</td><td>MoCo</td></tr>
+          <tr><td>Employment</td><td>Employ Prince George's</td><td>301-618-8445</td><td>PG</td></tr>
+          <tr><td>Seniors / Aging</td><td>MoCo Senior Info Line</td><td>240-777-3000</td><td>MoCo</td></tr>
+          <tr><td>Diabetes Prevention</td><td>AAHP (MoCo)</td><td>240-777-1833</td><td>MoCo</td></tr>
+          <tr><td>Diabetes Prevention</td><td>PreventionLink (PGC)</td><td>301-856-9645</td><td>PG</td></tr>
+          <tr><td>Diabetes / Chronic Disease</td><td>MD Living Well Center</td><td>mdlivingwell.org</td><td>Statewide</td></tr>
+          <tr><td>Nutrition Education</td><td>UMD Extension EFNEP</td><td>extension.umd.edu</td><td>MoCo</td></tr>
+          <tr><td>Family Counseling</td><td>Greenbelt CARES</td><td>301-345-6660</td><td>PG (Greenbelt)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-header" style="margin-top:32px;"><div class="section-icon" style="background:#EEF2FA;color:var(--cci-blue);">🔗</div><h2>Bookmark These Directories</h2></div>
+    <div class="resource-grid">
+      <div class="ext-card"><h4>211 Maryland</h4><p>7,500+ resources by ZIP. Best starting point.</p><a class="ext-link" href="https://211md.org" target="_blank">211md.org →</a></div>
+      <div class="ext-card"><h4>infoMONTGOMERY</h4><p>MoCo-specific searchable program database.</p><a class="ext-link" href="https://infomontgomery.org" target="_blank">infomontgomery.org →</a></div>
+      <div class="ext-card"><h4>MoCo Food Assistance Map</h4><p>100+ food sites in Montgomery County.</p><a class="ext-link" href="https://mocofoodcouncil.org/map/" target="_blank">mocofoodcouncil.org/map →</a></div>
+      <div class="ext-card"><h4>PGC Community Resources</h4><p>PG County Council resource directory.</p><a class="ext-link" href="https://pgccouncil.us/469/Community-Resources" target="_blank">PGC Resources →</a></div>
+      <div class="ext-card"><h4>MD AG Immigrant Resources</h4><p>Attorney General's compiled immigrant resources.</p><a class="ext-link" href="https://oag.maryland.gov/FederalActionsResponse/Pages/resources-for-the-maryland-immigrant-community.aspx" target="_blank">AG Resources →</a></div>
+      <div class="ext-card"><h4>Findhelp.org</h4><p>National social care network. Search by ZIP.</p><a class="ext-link" href="https://www.findhelp.org" target="_blank">findhelp.org →</a></div>
+      <div class="ext-card"><h4>AAHP MoCo</h4><p>Free diabetes, chronic disease classes &amp; screenings.</p><a class="ext-link" href="https://www.aahpmontgomerycounty.org" target="_blank">aahpmontgomerycounty.org →</a></div>
+      <div class="ext-card"><h4>MD Living Well Center</h4><p>Free chronic disease &amp; diabetes workshops statewide.</p><a class="ext-link" href="https://mdlivingwell.org/hub/" target="_blank">mdlivingwell.org →</a></div>
+      <div class="ext-card"><h4>PreventionLink (PGC)</h4><p>PG County diabetes prevention &amp; self-management.</p><a class="ext-link" href="https://www.princegeorgescountymd.gov/departments-offices/health/health-and-wellness/preventionlink" target="_blank">PreventionLink →</a></div>
+      <div class="ext-card"><h4>myDHR Benefits</h4><p>Apply: SNAP, TCA, Medicaid, energy, childcare.</p><a class="ext-link" href="https://mydhrbenefits.dhr.state.md.us/" target="_blank">myDHR →</a></div>
+      <div class="ext-card"><h4>MoCo OFSR Food Resources</h4><p>County food distribution calendar &amp; hubs.</p><a class="ext-link" href="https://www.montgomerycountymd.gov/ofsr/food/index.html" target="_blank">MoCo Food →</a></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">CCI Health Services</div>
+  <div class="footer-teal-line"></div>
+  <a href="https://cciweb.org" target="_blank">cciweb.org</a> &nbsp;•&nbsp;
+  <a href="mailto:info@cciweb.org">info@cciweb.org</a> &nbsp;•&nbsp;
+  <a href="https://www.instagram.com/ccicares" target="_blank">@CCIcares</a>
+  <div class="footer-links" style="margin-top:8px;">
+    Community Resource Guide &nbsp;•&nbsp; For internal staff use<br>
+    Data sourced from 211 Maryland, county agencies, and community partners &nbsp;•&nbsp; Updated February 2026
+  </div>
+</div>
+
+<script>
+// Tab navigation
+document.querySelectorAll('.tab-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('tab-' + b.dataset.tab).classList.add('active');
+  });
+});
+
+// Search functionality across Community Resources tab
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  document.querySelectorAll('.ext-card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = (!q || text.includes(q)) ? '' : 'none';
+  });
+  // Show/hide section headers if all cards in their grid are hidden
+  document.querySelectorAll('.resource-grid').forEach(grid => {
+    const visible = [...grid.querySelectorAll('.ext-card')].some(c => c.style.display !== 'none');
+    const header = grid.previousElementSibling;
+    if (header && header.classList.contains('section-header')) {
+      header.style.display = visible ? '' : 'none';
+    }
+  });
+});
+
+// County filter buttons
+let activeCounty = 'all';
+document.querySelectorAll('.filter-btn[data-county]').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn[data-county]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    activeCounty = b.dataset.county;
+    applyFilters();
+  });
+});
+
+function applyFilters() {
+  const q = searchInput.value.toLowerCase().trim();
+  document.querySelectorAll('.ext-card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const typeEl = card.querySelector('.ext-type');
+    const typeText = typeEl ? typeEl.textContent.toLowerCase() : '';
+    
+    let countyMatch = true;
+    if (activeCounty !== 'all') {
+      if (activeCounty === 'montgomery') countyMatch = typeText.includes('montgomery');
+      else if (activeCounty === 'pg') countyMatch = typeText.includes("prince george") || typeText.includes('greenbelt');
+      else if (activeCounty === 'both') countyMatch = typeText.includes('both');
+      else if (activeCounty === 'statewide') countyMatch = typeText.includes('statewide') || typeText.includes('southern md');
+    }
+    
+    const searchMatch = !q || text.includes(q);
+    card.style.display = (countyMatch && searchMatch) ? '' : 'none';
+  });
+  
+  document.querySelectorAll('.resource-grid').forEach(grid => {
+    const visible = [...grid.querySelectorAll('.ext-card')].some(c => c.style.display !== 'none');
+    const header = grid.previousElementSibling;
+    if (header && header.classList.contains('section-header')) {
+      header.style.display = visible ? '' : 'none';
+    }
+  });
+}
+
+searchInput.addEventListener('input', applyFilters);
+
+// Back to top
+window.addEventListener('scroll', () => {
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+});
+</script>
+</body>
+</html>
